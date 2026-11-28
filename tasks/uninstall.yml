@@ -92,6 +92,7 @@
               {{ redmine_container_network }}
           register: redmine_network_deletion_result
           changed_when: redmine_container_network in redmine_network_deletion_result.stdout
+          failed_when: redmine_network_deletion_result.rc != 0 and 'not found' not in redmine_network_deletion_result.stderr
 
 - name: Check existence of Redmine local data path
   ansible.builtin.stat:
