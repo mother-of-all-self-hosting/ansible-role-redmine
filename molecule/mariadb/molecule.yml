@@ -38,6 +38,7 @@ provisioner:
         # Helper variables
         redmine_debug_service_enabled: false
         redmine_restarts_check_enabled: true
+
         # The project verify.yml creates inside the running Redmine and then
         # goes looking for over HTTP and in this scenario's database. The
         # identifier differs per scenario, so a container left over from
@@ -53,6 +54,7 @@ provisioner:
         redmine_molecule_marker: molecule-marker-mariadb
 
         # Variables for Redmine
+        redmine_architecture: amd64
         redmine_uid: 1000
         redmine_gid: 1000
         redmine_hostname: localhost
