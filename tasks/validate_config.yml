@@ -37,6 +37,12 @@
     - redmine_secret_token
     - redmine_database_cipher_key
 
+- name: Fail if Redmine architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ redmine_architecture }}`) which is not currently supported.
+  when: "redmine_architecture not in ['amd64', 'arm32', 'arm64', 'i386', 'ppc64le', 'riscv64', 's390x']"
+
 - name: Fail if Redmine database type invalid
   ansible.builtin.fail:
     msg: >-
