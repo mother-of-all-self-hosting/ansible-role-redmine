@@ -30,9 +30,6 @@
     - path: "{{ redmine_plugins_path }}"
       state: directory
       when: true
-    - path: "{{ redmine_plugin_assets_path }}"
-      state: directory
-      when: true
     - path: "{{ redmine_theme_path }}"
       state: directory
       when: true
@@ -40,6 +37,16 @@
       state: directory
       when: "{{ redmine_container_image_customizations_enabled }}"
   when: item.when | bool
+
+- name: Ensure Redmine plugin assets path exists
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+    owner: "{{ redmine_uid }}"
+    group: "{{ redmine_gid }}"
+  with_items:
+    - "{{ redmine_plugin_assets_path }}"
 
 - name: Ensure Redmine support files installed
   ansible.builtin.template:
