@@ -43,7 +43,7 @@
     - name: Inspect Redmine container image
       vars:
         # The same image that the systemd service creates the container from.
-        image: "{{ redmine_container_image_self_build_name if redmine_container_image_self_build else redmine_container_image }}"
+        image: "{{ redmine_container_image_final }}"
       ansible.builtin.command:
         cmd: "{{ devture_systemd_docker_base_host_command_docker }} image inspect --format={{ '{{' }}.Id{{ '}}' }} {{ image }}"
       register: redmine_container_staleness_image_inspect_result
