@@ -49,6 +49,10 @@ Currently these testing scenarios are available:
 
 Tests a standard Redmine installation, storing its data in SQLite.
 
+### `default-stale-container`
+
+Tests that Redmine is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+
 ### `mariadb`
 
 Tests a standard Redmine installation with the MariaDB database, connected over a Unix socket.
