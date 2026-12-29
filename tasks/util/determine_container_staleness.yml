@@ -59,6 +59,9 @@
       loop:
         - "{{ redmine_base_path }}/env"
         - "{{ redmine_base_path }}/labels"
+        - "{{ redmine_config_path }}/configuration.yml"
+        - "{{ redmine_config_path }}/database.yml"
+        - "{{ redmine_config_path }}/secret_token.rb"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ redmine_identifier }}.service"
 
 - name: Determine whether Redmine container is stale
