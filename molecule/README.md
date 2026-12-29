@@ -51,7 +51,7 @@ Tests a standard Redmine installation, storing its data in SQLite.
 
 ### `default-stale-container`
 
-Tests that Redmine is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+Tests that Redmine is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway). At the end, it checks that turning recurring tasks off and uninstalling Redmine both stop and remove the recurring tasks timer.
 
 ### `mariadb`
 

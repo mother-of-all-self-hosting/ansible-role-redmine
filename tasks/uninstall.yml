@@ -23,16 +23,8 @@
         - "{{ redmine_identifier }}-send-reminders.service"
         - "{{ redmine_identifier }}-send-reminders.timer"
 
-    - name: Ensure Redmine recurring tasks systemd units are stopped
-      ansible.builtin.service:
-        name: "{{ item }}"
-        state: stopped
-        enabled: false
-        daemon_reload: true
-      when: redmine_recurring_tasks_enabled | bool
-      with_items:
-        - "{{ redmine_identifier }}-recurring-tasks.service"
-        - "{{ redmine_identifier }}-recurring-tasks.timer"
+    - name: Uninstall Redmine recurring tasks systemd units
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall_recurring_tasks.yml"
 
     - name: Ensure Redmine systemd units do not exist
       ansible.builtin.file:
@@ -42,8 +34,6 @@
         - "{{ redmine_identifier }}.service"
         - "{{ redmine_identifier }}-send-reminders.service"
         - "{{ redmine_identifier }}-send-reminders.timer"
-        - "{{ redmine_identifier }}-recurring-tasks.service"
-        - "{{ redmine_identifier }}-recurring-tasks.timer"
 
     - name: Ensure Redmine support files do not exist
       ansible.builtin.file:

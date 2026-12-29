@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2023 Nikita Chernyi
+# SPDX-FileCopyrightText: 2025 Suguru Hirahara
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+- name: Check existence of Redmine recurring tasks systemd unit
+  ansible.builtin.stat:
+    path: "{{ devture_systemd_docker_base_systemd_path }}/{{ redmine_identifier }}-recurring-tasks.service"
+  register: redmine_recurring_tasks_service_stat
+
+- name: Uninstall Redmine recurring tasks systemd units and files
+  when: redmine_recurring_tasks_service_stat.stat.exists | bool
+  block:
+    - name: Ensure Redmine recurring tasks systemd units are stopped
+      ansible.builtin.service:
+        name: "{{ item }}"
+        state: stopped
+        enabled: false
+        daemon_reload: true
+      with_items:
+        - "{{ redmine_identifier }}-recurring-tasks.timer"
+        - "{{ redmine_identifier }}-recurring-tasks.service"
+
+    - name: Ensure Redmine recurring tasks systemd units do not exist
+      ansible.builtin.file:
+        path: "{{ devture_systemd_docker_base_systemd_path }}/{{ item }}"
+        state: absent
+      with_items:
+        - "{{ redmine_identifier }}-recurring-tasks.timer"
+        - "{{ redmine_identifier }}-recurring-tasks.service"

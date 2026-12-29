@@ -186,6 +186,10 @@
     - -recurring-tasks.timer
   register: redmine_recurring_tasks_systemd_services_result
 
+- name: Ensure Redmine recurring tasks systemd units are not present, if not enabled
+  when: not redmine_recurring_tasks_enabled | bool
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall_recurring_tasks.yml"
+
 - name: Determine whether Redmine container is stale
   ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
 
